@@ -101,10 +101,10 @@ new() {
   [ -d "$KIT/node_modules/remotion" ] || { echo "Remotion is not installed yet: run setup.sh install"; exit 1; }
   mkdir -p "$D"/{voice/orig,music,sfx,out,stills,remotion/public}
   cp -R "$SKILL/templates/project/." "$D/"
-  cp "$SKILL"/scripts/*.py "$SKILL"/scripts/finish.sh "$SKILL"/scripts/sheet.sh "$D/"
-  cp "$SKILL"/templates/remotion/{package.json,render.mjs,stills.mjs,tsconfig.json} "$D/remotion/"
+  cp "$SKILL"/scripts/*.py "$SKILL"/scripts/finish.sh "$D/"
+  cp "$SKILL"/templates/remotion/{package.json,render.mjs,stills.mjs,shots.mjs,tsconfig.json} "$D/remotion/"
   SRC="$SKILL/templates/remotion/src"
-  if [ "$2" = demo ]; then cp -R "$SRC" "$D/remotion/src"; cp "$SKILL"/templates/demo/{project.json,script.md} "$D/"
+  if [ "$2" = demo ]; then cp -R "$SRC" "$D/remotion/src"; cp "$SKILL"/templates/demo/{project.json,script.md} "$D/"; cp "$SKILL"/templates/demo/timeline.json "$D/remotion/src/timeline.json"; cp "$SKILL"/templates/demo/conf.json "$D/remotion/src/conf.json"
   else   # a clean video: the engine and a one-shot starter, none of the demo film
     mkdir -p "$D/remotion/src/film"
     cp "$SRC"/{index.ts,Root.tsx,conf.json,timeline.json} "$D/remotion/src/"
@@ -124,7 +124,7 @@ if os.path.exists(ch):   # what stays the same in every video of a channel
     if c.get('voices'): p['voices'].update(c['voices'])
 json.dump(p, open(f'{d}/project.json', 'w'), indent=1)
 PY
-  (cd "$D" && ./py est-timeline.py >/dev/null)
+  [ "$2" = demo ] || (cd "$D" && ./py est-timeline.py >/dev/null)
   echo "$D"
 }
 
@@ -132,10 +132,10 @@ demo() {
   [ -f "$HOME_DIR/channel.json" ] || echo "note: no channel.json yet, so the demo shows @yourchannel. Ask for the handle first."
   D=$(new "${1:-000-demo}" demo | tail -1)
   cd "$D"
-  ./py est-timeline.py && ./py checkcues.py || true
-  cd remotion && node stills.mjs Video 0.5 out/demo $(seq 2 6 200) >/dev/null
-  cd .. && bash sheet.sh remotion/out/demo
-  echo "demo ready: $D (contact sheets in remotion/out/demo/; the timing is an estimate, no voice yet)"
+  ./py checkcues.py || true
+  cd remotion && node shots.mjs 0.5 out/demo > /dev/null
+  cd .. && ./py mksheets.py remotion/out/demo 12 480
+  echo "demo ready: $D (contact sheets in remotion/out/sheets/; the timing is the real timing of the demo voice, the voice files are not shipped)"
 }
 
 case "$1" in

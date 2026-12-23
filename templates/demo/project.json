@@ -1,17 +1,602 @@
 {
- "slug": "what-if-never-sleep",
+ "slug": "demo",
  "title": "What if you never needed sleep?",
  "handle": "@yourchannel",
  "captions": false,
  "target_seconds": 210,
  "wpm": 150,
- "tail": 2.2,
+ "tail": 4.0,
  "gap": 0.32,
  "voices": {
-  "narrator": { "voice_id": "eQ3CIG9xw3bKocVQVkg2", "name": "Adrian", "model": "eleven_v4" },
-  "boss": { "voice_id": "HL5gV63zyFQqj0CXhajI", "name": "Jacob L.", "model": "eleven_v4" },
-  "mia": { "voice_id": "WQfV3AbwBvtoJeK7QJz3", "name": "Rae", "model": "eleven_v4" }
+  "narrator": {
+   "voice_id": "eQ3CIG9xw3bKocVQVkg2",
+   "name": "Adrian",
+   "model": "eleven_v4"
+  },
+  "boss": {
+   "voice_id": "HL5gV63zyFQqj0CXhajI",
+   "name": "Jacob L.",
+   "model": "eleven_v4"
+  },
+  "mia": {
+   "voice_id": "WQfV3AbwBvtoJeK7QJz3",
+   "name": "Rae",
+   "model": "eleven_v4"
+  }
  },
- "music": "",
- "beds": [], "sfx": []
+ "music": "music/score.wav",
+ "beds": [
+  {
+   "name": "night",
+   "from": "2:it",
+   "to": "4:and",
+   "db": -34
+  },
+  {
+   "name": "room",
+   "from": "1:what",
+   "to": "4:you:1",
+   "db": -40
+  },
+  {
+   "name": "rain",
+   "from": "4:and",
+   "to": "5:you",
+   "db": -30
+  },
+  {
+   "name": "street",
+   "from": "4:and",
+   "to": "5:you",
+   "db": -36
+  },
+  {
+   "name": "room",
+   "from": "7:so",
+   "to": "9:then",
+   "db": -38
+  },
+  {
+   "name": "night",
+   "from": "11:everyone",
+   "to": "15:on",
+   "db": -36
+  },
+  {
+   "name": "rain",
+   "from": "14:go",
+   "to": "14:and",
+   "db": -34
+  },
+  {
+   "name": "wind",
+   "from": "15:on",
+   "to": "16:then",
+   "db": -32
+  },
+  {
+   "name": "street",
+   "from": "15:and",
+   "to": "16:then",
+   "db": -38
+  },
+  {
+   "name": "street",
+   "from": "20:and",
+   "to": "21:well",
+   "db": -36
+  }
+ ],
+ "sfx": [
+  {
+   "name": "rise",
+   "at": "1:none",
+   "db": -20,
+   "off": -1.6
+  },
+  {
+   "name": "hit",
+   "at": "1:none",
+   "db": -10,
+   "off": 0
+  },
+  {
+   "name": "tick",
+   "at": "2:switch",
+   "db": -16,
+   "off": 0
+  },
+  {
+   "name": "flap",
+   "at": "3:midnight",
+   "db": -18,
+   "off": 0
+  },
+  {
+   "name": "flap",
+   "at": "3:one",
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "flap",
+   "at": "3:two",
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": "3:best",
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "hit",
+   "at": "3:you:1",
+   "db": -14,
+   "off": 0
+  },
+  {
+   "name": "tick",
+   "at": "3:at",
+   "db": -24,
+   "off": 0
+  },
+  {
+   "name": "steps",
+   "at": "4:walk",
+   "db": -18,
+   "off": 0
+  },
+  {
+   "name": "stamp",
+   "at": "6:day",
+   "db": -18,
+   "off": 0.3
+  },
+  {
+   "name": "pencil",
+   "at": "6:by:1",
+   "db": -18,
+   "off": 0.5
+  },
+  {
+   "name": "pencil",
+   "at": "6:by:1",
+   "db": -20,
+   "off": 1.6
+  },
+  {
+   "name": "pencil",
+   "at": "6:by:1",
+   "db": -20,
+   "off": 2.6
+  },
+  {
+   "name": "stamp",
+   "at": "6:by:1",
+   "db": -16,
+   "off": 0.15
+  },
+  {
+   "name": "paper",
+   "at": "7:because",
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "steps",
+   "at": "7:and",
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "hit",
+   "at": "8:three",
+   "db": -16,
+   "off": -0.15
+  },
+  {
+   "name": "rise",
+   "at": "9:output",
+   "db": -22,
+   "off": 0.2
+  },
+  {
+   "name": "glass",
+   "at": 76.38,
+   "db": -9,
+   "off": 0
+  },
+  {
+   "name": "zap",
+   "at": 76.42,
+   "db": -16,
+   "off": 0
+  },
+  {
+   "name": "coin",
+   "at": 79.6,
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "coin",
+   "at": 80.5,
+   "db": -19,
+   "off": 0
+  },
+  {
+   "name": "coin",
+   "at": 81.4,
+   "db": -18,
+   "off": 0
+  },
+  {
+   "name": "coin",
+   "at": 82.2,
+   "db": -17,
+   "off": 0
+  },
+  {
+   "name": "coin",
+   "at": 82.9,
+   "db": -16,
+   "off": 0
+  },
+  {
+   "name": "stamp",
+   "at": 79.9,
+   "db": -16,
+   "off": 0
+  },
+  {
+   "name": "stamp",
+   "at": 90.72,
+   "db": -14,
+   "off": 0
+  },
+  {
+   "name": "flap",
+   "at": "11:extra",
+   "db": -18,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": "11:asleep",
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "buzz",
+   "at": "13:a",
+   "db": -14,
+   "off": 0.1
+  },
+  {
+   "name": "pop",
+   "at": 108.8,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 109.8,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 114.64,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 115.1,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 115.7,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 118.3,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 118.7,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 119.1,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "pop",
+   "at": 119.5,
+   "db": -22,
+   "off": 0
+  },
+  {
+   "name": "tick",
+   "at": 124.6,
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "tick",
+   "at": 125.2,
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "tick",
+   "at": 125.8,
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "flap",
+   "at": "14:you",
+   "db": -18,
+   "off": 0
+  },
+  {
+   "name": "stamp",
+   "at": 134.4,
+   "db": -18,
+   "off": 0
+  },
+  {
+   "name": "buzz",
+   "at": "16:phone",
+   "db": -12,
+   "off": 0
+  },
+  {
+   "name": "buzz",
+   "at": 144.2,
+   "db": -14,
+   "off": 0
+  },
+  {
+   "name": "creak",
+   "at": "18:door",
+   "db": -20,
+   "off": 0
+  },
+  {
+   "name": "knock",
+   "at": "17:open",
+   "db": -16,
+   "off": -0.9
+  },
+  {
+   "name": "bird",
+   "at": 163.5,
+   "db": -24,
+   "off": 0
+  },
+  {
+   "name": "alarm",
+   "at": "20:sets",
+   "db": -16,
+   "off": 0
+  },
+  {
+   "name": "chime",
+   "at": "21:sleep",
+   "db": -18,
+   "off": 0
+  },
+  {
+   "name": "hit",
+   "at": "11:asleep",
+   "db": -26,
+   "off": 0.3
+  }
+ ],
+ "gap_all": 0.35,
+ "beats": {
+  "1": 0.5,
+  "2": 0.6,
+  "9": 1.4,
+  "11": 2.4,
+  "14": 1.2,
+  "15": 2.6,
+  "16": 0.5,
+  "18": 0.8,
+  "20": 0.6
+ },
+ "sfx_auto": [
+  {
+   "name": "pop",
+   "at": 2.75,
+   "db": -23
+  },
+  {
+   "name": "hit",
+   "at": 4.19,
+   "db": -19
+  },
+  {
+   "name": "whoosh",
+   "at": 16.51,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 19.78,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 23.65,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 26.99,
+   "db": -23
+  },
+  {
+   "name": "hit",
+   "at": 27.93,
+   "db": -19
+  },
+  {
+   "name": "whoosh",
+   "at": 30.83,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 37.47,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 47.33,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 50.58,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 53.08,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 55.82,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 59.08,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 61.83,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 66.46,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 70.41,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 79.42,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 83.39,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 85.62,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 87.72,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 96.13,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 97.61,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 106.71,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 114.04,
+   "db": -21
+  },
+  {
+   "name": "whoosh",
+   "at": 118.1,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 124.5,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 128.26,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 144.81,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 146.61,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 152.92,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 154.03,
+   "db": -21
+  },
+  {
+   "name": "pop",
+   "at": 168.34,
+   "db": -23
+  },
+  {
+   "name": "whoosh",
+   "at": 175.08,
+   "db": -21
+  }
+ ],
+ "music_lufs": -24,
+ "music_map": {
+  "calm": 1,
+  "drive": 6,
+  "peak": 9,
+  "hush": 11,
+  "warm": 16
+ }
 }

@@ -1,3 +1,6 @@
 dev/
 node_modules
+templates/remotion/node_modules
 *.log
+.DS_Store
+out/

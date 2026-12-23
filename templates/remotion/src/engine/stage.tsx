@@ -13,7 +13,7 @@ export type CharSpec = Omit<CharProps, 'gt' | 'lt'> & { d?: number };
 export type ShotSpec = {
   at: number; set: string; setProps?: Record<string, any>;
   cam?: Cam | [Cam, Cam]; ease?: 'soft' | 'out' | 'lin' | 'in' | 'inOut' | 'whip'; shake?: number;
-  chars?: CharSpec[]; front?: React.ReactNode; over?: React.ReactNode; grade?: Grade;
+  chars?: CharSpec[]; back?: React.ReactNode; front?: React.ReactNode; over?: React.ReactNode; grade?: Grade;
   in?: 'cut' | 'whip' | 'fade' | 'zoom' | 'drop'; note?: string;
 };
 const EASES: Record<string, Ease> = { soft: E.soft, out: E.out, lin: E.lin, in: E.in, inOut: E.inOut, whip: E.whip };
@@ -55,6 +55,7 @@ export const ShotView: React.FC<{ spec: ShotSpec; gt: number; lt: number; len: n
   Object.entries(byD).forEach(([d, cs]) => items.push({ d: +d + (+d === 1 ? 0 : 0), blur: cs[0].blur, el: cs.map((c) => <Char key={c.id} {...c} gt={gt} lt={lt} blur={0} />), k: 'c' + d }));
   // order: layers with d <= 1 first, characters at d = 1 after the d = 1 layers, then nearer layers
   items.sort((a, b) => (a.d - b.d) || (a.k.startsWith('c') ? 1 : 0) - (b.k.startsWith('c') ? 1 : 0));
+  if (spec.back) items.push({ d: 1, el: spec.back, k: 'back' });
   if (spec.front) items.push({ d: 1.0001, el: spec.front, k: 'front' });
   items.sort((a, b) => a.d - b.d || (a.k === 'front' ? 1 : 0) - (b.k === 'front' ? 1 : 0));
   const tr = spec.in || 'cut'; let wrap: React.CSSProperties = {};

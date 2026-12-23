@@ -23,16 +23,16 @@ const Flap: React.FC<{ ch: string; prev: string; p: number; w: number; h: number
   </div>;
 };
 export const FlipClock: React.FC<{ x?: number; y?: number; from: string; to: string; t0?: number; dur?: number; s?: number; label?: string; col?: string; out?: number; steps?: number }> = ({ x = 960, y = 540, from, to, t0 = 0.2, dur = 2, s = 1, label, col = '#2a2233', out, steps = 8 }) => {
-  const { lt } = useShot(), a = clamp((lt - t0) / dur), k = Math.floor(E.inOut(a) * steps) / steps, cur = (i: number) => (Math.round(lerp(+from.replace(/\D/g, ''), +to.replace(/\D/g, ''), k)) + '').padStart(from.replace(/\D/g, '').length, '0');
+  const { lt } = useShot(), a = clamp((lt - t0) / dur);
+  const clockMode = /^\d{1,2}:\d\d$/.test(from) && /^\d{1,2}:\d\d$/.test(to), mins = (t: string) => +t.split(':')[0] * 60 + +t.split(':')[1];
   const fd = from.replace(/\D/g, ''), td = to.replace(/\D/g, ''), n = Math.max(fd.length, td.length);
-  const val = (kk: number) => (Math.round(lerp(+fd, +td, kk)) + '').padStart(n, '0');
+  const val = (kk: number) => { if (clockMode) { const m = Math.round(lerp(mins(from), mins(to), kk)); return String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0'); } return (Math.round(lerp(+fd, +td, kk)) + '').padStart(n, '0'); };
   const stp = Math.floor(E.inOut(a) * steps), now = val(stp / steps), prev = val(Math.max(0, stp - 1) / steps), ph = clamp(E.inOut(a) * steps - stp) * 3;
-  const fmt = (v: string) => { const o: string[] = []; const sep = from.match(/\D/g) || []; let si = 0; [...v].forEach((c, i) => { o.push(c); if (sep.length && i < v.length - 1 && from[from.indexOf(from.replace(/\D/g, '')[i], 0) + 1] && /\D/.test(from[(from.replace(/\d/g, '#').split('').findIndex((_, j) => j > 0 && 0) || 0)] || '')) { } }); return o; };
   const chars = (v: string) => { const out: string[] = []; let d = 0; for (const c of from) { if (/\d/.test(c)) out.push(v[d++] || '0'); else out.push(c); } return out; };
   const A = chars(now), B = chars(prev);
   return <Box x={x} y={y} w={1400 * s} h={420 * s} t0={t0 - 0.2} out={out}><div style={{ transform: `scale(${s})`, transformOrigin: '0 0', width: 1400, height: 420, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22, background: '#3a2b4a', borderRadius: 40, boxShadow: '0 30px 80px rgba(0,0,0,.55)', border: '6px solid #5a4670' }}>
     {A.map((c, i) => /\d/.test(c) ? <Flap key={i} ch={c} prev={B[i]} p={ph / 3 >= 1 ? 1 : ph / 3} w={180} h={290} col={col} /> : <div key={i} style={{ fontFamily: NUM, fontWeight: 700, fontSize: 200, color: '#f6efdf', margin: '0 10px' }}>{c}</div>)}
-    {label && <div style={{ position: 'absolute', bottom: 18, fontFamily: BIG, fontWeight: 800, fontSize: 40, color: '#cdb8e8', letterSpacing: 6 }}>{label}</div>}</div></Box>;
+    </div>{label && <div style={{ position: 'absolute', left: 0, right: 0, bottom: -24, textAlign: 'center', fontFamily: BIG, fontWeight: 800, fontSize: 46, color: '#fff', letterSpacing: 8, WebkitTextStroke: '9px #0a0614', paintOrder: 'stroke fill' }}>{label}</div>}</Box>;
 };
 /** a big number that counts: money, hours, followers */
 export const Counter: React.FC<{ x?: number; y?: number; from: number; to: number; t0?: number; dur?: number; prefix?: string; suffix?: string; size?: number; color?: string; label?: string; out?: number }> = ({ x = 960, y = 540, from, to, t0 = 0.2, dur = 2, prefix = '', suffix = '', size = 220, color = '#7cf2b0', label, out }) => {
@@ -46,7 +46,7 @@ export const Gauge: React.FC<{ x?: number; y?: number; s?: number; t0?: number; 
   const prog = E.inOut(clamp(a / sweep)) * to, br = prog >= breakAt, tb = t0 + sweep * (() => { let lo = 0, hi = 1; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (E.inOut(m) * to >= breakAt) hi = m; else lo = m; } return hi; })();
   const val = Math.min(prog, breakAt), ang = -180 + val * 180 * (1 / Math.max(1, to)) * (to / 1) * (1 / 1.0) * 0 + (-180 + 0) * 0 + (val / 1.25) * 180 * 0; // replaced below
   const A = (v: number) => Math.PI * (1 + v / 1.25);   // dial spans 0..1.25
-  const since = lt - tb, snap = br ? Math.min(1, since / 0.5) : 0, shake = br && since < 0.45 ? noise(lt * 50, 3) * 8 * (1 - since / 0.45) : 0;
+  const since = lt - tb, snap = br ? Math.min(1, since / 0.5) : 0, shake = br && since < 0.45 ? noise(lt * 14, 3) * 9 * (1 - since / 0.45) : 0;
   const na = br ? A(breakAt) + snap * 0.7 : A(val);
   const pt = (v: number, r: number) => [Math.cos(A(v)) * r, Math.sin(A(v)) * r];
   const arc = (v0: number, v1: number, r: number) => { const p0 = pt(v0, r), p1 = pt(v1, r); return `M${p0[0]},${p0[1]} A${r},${r} 0 0 1 ${p1[0]},${p1[1]}`; };
@@ -56,7 +56,7 @@ export const Gauge: React.FC<{ x?: number; y?: number; s?: number; t0?: number; 
     <g strokeWidth={26} fill="none" strokeLinecap="butt"><path d={arc(0, 0.5, R - 30)} stroke="#46c76a" /><path d={arc(0.5, 0.9, R - 30)} stroke="#f7c93c" /><path d={arc(0.9, 1.25, R - 30)} stroke="#e8453c" /></g>
     {Array.from({ length: 11 }, (_, i) => { const v = i * 0.125, p = pt(v, R - 70), q = pt(v, R - 105); return <line key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#1a1730" strokeWidth={i % 2 ? 4 : 8} />; })}
     {ticks.map((t, i) => { const p = pt(i * 0.3125, R - 150); return <text key={i} x={p[0]} y={p[1] + 10} textAnchor="middle" fontFamily={BIG} fontWeight={800} fontSize={32} fill="#1a1730">{t}</text>; })}
-    <text x={0} y={-90} textAnchor="middle" fontFamily={BIG} fontWeight={900} fontSize={64} fill="#1a1730">{label}</text>
+    <text x={0} y={84} textAnchor="middle" fontFamily={BIG} fontWeight={900} fontSize={46} fill="#f6efdf" letterSpacing={8}>{label}</text>
     {!br && <line x1={0} y1={0} x2={Math.cos(na) * (R - 40)} y2={Math.sin(na) * (R - 40)} stroke="#e8453c" strokeWidth={14} strokeLinecap="round" />}
     {br && <g><line x1={0} y1={0} x2={Math.cos(A(breakAt)) * (R - 40) * 0.45} y2={Math.sin(A(breakAt)) * (R - 40) * 0.45} stroke="#e8453c" strokeWidth={14} strokeLinecap="round" />
       <g transform={`translate(${Math.cos(A(breakAt)) * (R - 40) * 0.45 + snap * 140},${Math.sin(A(breakAt)) * (R - 40) * 0.45 - snap * 120 + 260 * snap * snap}) rotate(${snap * 540})`}><line x1={0} y1={0} x2={Math.cos(A(breakAt)) * (R - 40) * 0.55} y2={Math.sin(A(breakAt)) * (R - 40) * 0.55} stroke="#e8453c" strokeWidth={14} strokeLinecap="round" /></g>
@@ -98,7 +98,7 @@ export const Timeline: React.FC<{ y?: number; t0?: number; events: { label: stri
     <line x1={x0} y1={y} x2={x1} y2={y} stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={0.18} />
     {events.map((e, i) => { const ex = x0 + (x1 - x0) * (i / Math.max(1, events.length - 1)), a = E.back(clamp((lt - e.at) / 0.4)), up = i % 2 === 0, c = e.color || '#ffd23f';
       return lt >= e.at ? <g key={i} transform={`translate(${ex},${y}) scale(${a})`}><circle r={26} fill={c} stroke="#0a0614" strokeWidth={8} /><line x1={0} y1={up ? -30 : 30} x2={0} y2={up ? -90 : 90} stroke={c} strokeWidth={6} />
-        <text y={up ? -130 : 160} textAnchor="middle" fontFamily={BIG} fontWeight={900} fontSize={64} fill="#fff" stroke="#0a0614" strokeWidth={12} paintOrder="stroke">{e.label}</text>{e.sub && <text y={up ? -86 : 116} textAnchor="middle" fontFamily={BIG} fontWeight={700} fontSize={36} fill={c} stroke="#0a0614" strokeWidth={8} paintOrder="stroke">{e.sub}</text>}</g> : null; })}
+        <text y={up ? -130 : 160} textAnchor="middle" fontFamily={BIG} fontWeight={900} fontSize={64} fill="#fff" stroke="#0a0614" strokeWidth={12} paintOrder="stroke">{e.label}</text>{e.sub && <text y={up ? -86 : 214} textAnchor="middle" fontFamily={BIG} fontWeight={700} fontSize={36} fill={c} stroke="#0a0614" strokeWidth={8} paintOrder="stroke">{e.sub}</text>}</g> : null; })}
     <circle cx={x0 + (x1 - x0) * p} cy={y} r={18} fill="#fff" /></svg>;
 };
 /** two panels with a divider that wipes in */

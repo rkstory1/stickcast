@@ -30,7 +30,9 @@ for (const [s, e] of segs) {
     try { await renderMedia({ composition, serveUrl, codec: 'h264', outputLocation: tmp, frameRange: [s, e], scale, crf: scale === 1 ? 14 : 17, x264Preset: scale === 1 ? 'slow' : 'medium', muted: true, concurrency: +(process.env.CONC || 3), logLevel: 'error', overwrite: true, ...bx, ...to }); }
     catch (err) { console.log(`frames ${s}-${e} try ${t + 1} failed: ${String(err).slice(0, 160)}`); continue; }
     const n = flashes(tmp); console.log(`frames ${s}-${e} try ${t + 1}: ${n} flashes  ${((Date.now() - t0) / 60000).toFixed(1)} min`);
+    const same = n === best;
     if (n < best) { best = n; renameSync(tmp, f); } else rmSync(tmp);
+    if (same) { console.log(`  same count twice: a counting number or a sudden event, not a browser flash. Look at the frames, then go on.`); break; }
   }
   if (best < Infinity) writeFileSync(mark, String(best));
 }
