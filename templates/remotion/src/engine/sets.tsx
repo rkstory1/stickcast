@@ -152,20 +152,20 @@ export const SETS: Record<string, (p: SP) => SetOut> = {
   },
 
   roof: ({ lt, sun = 0.5, mood = 'dawn' }) => {
-    const k = clamp(sun);
+    const k = clamp(sun), dawn = mood !== 'dusk';   // dawn: cool blue top, peach and gold horizon; dusk: the old purple and orange
     return { bg: '#2a1a58', layers: [
-      { d: 0.08, el: <Sky top={mix('#1c1660', '#4a7ad0', k)} mid={mix('#7a2c8a', '#ffa66a', k)} bottom={mix('#ff6a7a', '#ffe0a0', k)} y={-500} h={1700} /> },
+      { d: 0.08, el: <Sky top={dawn ? mix('#1e2f6a', '#6fb0ee', k) : mix('#1c1660', '#4a7ad0', k)} mid={dawn ? mix('#6a6aa8', '#f6c690', k) : mix('#7a2c8a', '#ffa66a', k)} bottom={dawn ? mix('#f08c7a', '#fff2c8', k) : mix('#ff6a7a', '#ffe0a0', k)} y={-500} h={1700} /> },
       { d: 0.12, el: <g><Glow x={1380} y={640} r={900} ry={620} color="#ffc070" o={0.55 + k * 0.3} /><circle cx={1380} cy={620 - k * 100} r={96} fill="#fff1c8" /><Glow x={1380} y={620 - k * 100} r={260} color="#fff0c0" o={0.8} /></g> },
       { d: 0.2, el: <g opacity={0.8}>{[0, 1, 2, 3].map((i) => <ellipse key={i} cx={300 + i * 520 + lt * (4 + i)} cy={200 + (i % 2) * 120} rx={300} ry={26} fill="#ffb6a0" opacity={0.35} />)}</g> },
-      { d: 0.28, blur: 3, el: <Skyline seed={2} base={760} hMin={200} hMax={560} color={mix('#4a2a80', '#8a4a78', k)} win={['#ffe2a0']} lit={0.08} x0={-400} x1={2300} wMin={120} wMax={240} /> },
-      { d: 0.5, blur: 1.5, el: <Skyline seed={8} base={840} hMin={140} hMax={420} color={mix('#2e1a60', '#5c2f66', k)} win={['#ffd69a']} lit={0.14} x0={-300} x1={2300} wMin={100} wMax={220} /> },
+      { d: 0.28, blur: 3, el: <Skyline seed={2} base={760} hMin={200} hMax={560} color={dawn ? mix('#34407a', '#7a78a8', k) : mix('#4a2a80', '#8a4a78', k)} win={['#ffe2a0']} lit={dawn ? 0.04 : 0.08} x0={-400} x1={2300} wMin={120} wMax={240} /> },
+      { d: 0.5, blur: 1.5, el: <Skyline seed={8} base={840} hMin={140} hMax={420} color={dawn ? mix('#222c60', '#55558a', k) : mix('#2e1a60', '#5c2f66', k)} win={['#ffd69a']} lit={dawn ? 0.06 : 0.14} x0={-300} x1={2300} wMin={100} wMax={220} /> },
       { d: 1, el: <g><Grad x={-600} y={GY - 20} w={3200} h={440} stops={[[0, '#4a2c78'], [1, '#1e1244']]} /><rect x={-600} y={GY - 24} width={3200} height={28} fill="#6e46a8" />
         <g stroke="#1a1030" strokeWidth={8}>{Array.from({ length: 22 }, (_, i) => <line key={i} x1={-200 + i * 120} y1={GY - 24} x2={-200 + i * 120} y2={GY - 190} />)}<line x1={-300} y1={GY - 190} x2={2300} y2={GY - 190} /><line x1={-300} y1={GY - 120} x2={2300} y2={GY - 120} strokeWidth={4} /></g>
         <rect x={1500} y={GY - 360} width={190} height={340} rx={12} fill="#1a1030" /><rect x={1490} y={GY - 380} width={210} height={34} rx={10} fill="#241446" /></g> },
       { d: 0.85, el: <Rays x={1380} y={620} angle={180} spread={70} len={1700} color="#ffd9a0" o={0.18 + k * 0.1} n={7} /> },
       { d: 0.9, el: <Dust n={40} seed={9} o={0.5} color="#fff0c8" /> },
       { d: 1.5, blur: 12, el: <Bokeh n={8} seed={16} area={[-100, 500, 2000, 1100]} rmin={50} rmax={110} o={0.4} colors={['#ffd89a', '#ff9a7a', '#fff']} /> },
-    ], grade: { tint: '#ff8a4a', tintO: 0.16, vig: 0.45, sat: 1.15 } };
+    ], grade: dawn ? { tint: '#ffc890', tintO: 0.1, vig: 0.4, sat: 1.1 } : { tint: '#ff8a4a', tintO: 0.16, vig: 0.45, sat: 1.15 } };
   },
 
   hall: ({ lt, open = 0, glow = 0, doorX = 840 }) => ({ bg: '#10122c', layers: [

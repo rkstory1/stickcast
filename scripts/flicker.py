@@ -14,6 +14,9 @@ for n in range(1, len(frames) - 1):
     a, c, z = frames[n - 1], frames[n], frames[n + 1]
     d1, d2, d0 = np.abs(c - a).mean(), np.abs(z - c).mean(), np.abs(z - a).mean()
     if min(d1, d2) > 1.5 and d0 < 0.5 * min(d1, d2):
-        hits.append((n, round(n / 30, 2), round(float(d1), 2), round(float(d2), 2), round(float(d0), 2)))
-print(len(frames), "frames,", len(hits), "flashes")
-for n, t, *d in hits: print(f'frame {n} at {t} s  {d}')
+        area = float((np.abs(c - a) > 25).mean())   # how much of the picture changed
+        hits.append((n, round(n / 30, 2), round(float(d1), 2), round(float(d2), 2), round(float(d0), 2), round(area, 3)))
+full = [h for h in hits if h[5] >= 0.25]; local = [h for h in hits if h[5] < 0.25]
+print(len(frames), "frames,", len(full), "flashes" + (f" (+{len(local)} local changes: probable counters, gauge or card events, not failures)" if local else ""))
+for n, t, *d in full: print(f'FLASH frame {n} at {t} s  {d[:3]}  {d[3]*100:.0f}% of the picture changed')
+for n, t, *d in local: print(f'local change frame {n} at {t} s  {d[3]*100:.0f}% of the picture: probable counter or card event, look once')

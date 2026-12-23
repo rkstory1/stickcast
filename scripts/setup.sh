@@ -99,7 +99,7 @@ new() {
   NAME="$1"; [ -n "$NAME" ] || { echo "usage: setup.sh new 001-what-if-story"; exit 1; }
   D="$HOME_DIR/$NAME"; [ -e "$D" ] && { echo "$D already exists"; exit 1; }
   [ -d "$KIT/node_modules/remotion" ] || { echo "Remotion is not installed yet: run setup.sh install"; exit 1; }
-  mkdir -p "$D"/{voice/orig,music,sfx,out,stills,remotion/public}
+  mkdir -p "$D"/{voice/orig,music,sfx,out,stills,notes,remotion/public}
   cp -R "$SKILL/templates/project/." "$D/"
   cp "$SKILL"/scripts/*.py "$SKILL"/scripts/finish.sh "$D/"
   cp "$SKILL"/templates/remotion/{package.json,render.mjs,stills.mjs,shots.mjs,tsconfig.json} "$D/remotion/"

@@ -54,10 +54,11 @@ export const ShotView: React.FC<{ spec: ShotSpec; gt: number; lt: number; len: n
   const items: { d: number; blur?: number; o?: number; el: React.ReactNode; k: string }[] = layers.map((l, i) => ({ ...l, k: 'l' + i }));
   Object.entries(byD).forEach(([d, cs]) => items.push({ d: +d + (+d === 1 ? 0 : 0), blur: cs[0].blur, el: cs.map((c) => <Char key={c.id} {...c} gt={gt} lt={lt} blur={0} />), k: 'c' + d }));
   // order: layers with d <= 1 first, characters at d = 1 after the d = 1 layers, then nearer layers
-  items.sort((a, b) => (a.d - b.d) || (a.k.startsWith('c') ? 1 : 0) - (b.k.startsWith('c') ? 1 : 0));
   if (spec.back) items.push({ d: 1, el: spec.back, k: 'back' });
-  if (spec.front) items.push({ d: 1.0001, el: spec.front, k: 'front' });
-  items.sort((a, b) => a.d - b.d || (a.k === 'front' ? 1 : 0) - (b.k === 'front' ? 1 : 0));
+  if (spec.front) items.push({ d: 1, el: spec.front, k: 'front' });
+  // within one depth: set layers, then `back` props (a chair), then people, then `front`
+  const rank = (k: string) => (k === 'back' ? 1 : k.startsWith('c') ? 2 : k === 'front' ? 3 : 0);
+  items.sort((a, b) => a.d - b.d || rank(a.k) - rank(b.k));
   const tr = spec.in || 'cut'; let wrap: React.CSSProperties = {};
   if (tr === 'whip') { const a = clamp(lt / 0.22); wrap = { transform: `translateX(${(1 - E.out5(a)) * 260}px)`, filter: `blur(${(1 - a) * 22}px)` }; }
   if (tr === 'zoom') { const a = clamp(lt / 0.3); wrap = { transform: `scale(${1 + (1 - E.out(a)) * 0.18})` }; }

@@ -35,7 +35,7 @@ export const SHOTS: ShotSpec[] = [
 
   // ===== 3 wide awake =====
   { at: ps(3), set: 'void', setProps: { hue: 'blue' }, in: 'whip', over: <FlipClock from="00:00" to="02:00" t0={0.15} dur={2.2} steps={10} label="STILL AWAKE" /> },
-  { at: cue(3, 'your'), set: 'bedroom', setProps: { time: '2:00', lamp: false, cover: true }, cam: [{ z: 3.2, x: 1090, y: 630 }, { z: 3.8, x: 1100, y: 630 }], in: 'zoom',
+  { at: cue(3, 'your', 0), set: 'bedroom', setProps: { time: '2:00', lamp: false, cover: true }, cam: [{ z: 3.2, x: 1090, y: 630 }, { z: 3.8, x: 1100, y: 630 }], in: 'zoom',
     chars: [c('you', 1340, 'lie', [{ t: 0, p: 'stare' }, { t: 0.9, p: { is: 'stare', lx: 0.6 } }, { t: 1.6, p: { is: 'stare', lx: -0.6 } }], { y: 932 })] },
   { at: cue(3, 'body'), set: 'bedroom', setProps: { time: '2:10', lamp: false, cover: false, dawn: 0 }, cam: [{ z: 1.1, x: 1100, y: 640 }, { z: 1.4, x: 1150, y: 640 }],
     chars: [c('you', 1360, [{ t: 0, p: 'sitUp' }, { t: 0.4, p: 'stretch', d: 0.4 }], 'joy', { y: 800 })] },
@@ -151,7 +151,7 @@ export const SHOTS: ShotSpec[] = [
   { at: cue(14, 'windows'), set: 'apartment', setProps: { mood: 'dark', clock: [3, 22] }, cam: [{ x: 1500, z: 2.4, y: 460 }, { x: 1420, z: 2.4, y: 470 }] },
   { at: cue(14, 'go'), set: 'street', setProps: { shop: false, rainy: true }, cam: [{ x: 1000, z: 1.3, y: 560 }, { x: 900, z: 1.5, y: 560 }], in: 'fade', grade: { bright: 0.8 } },
   { at: cue(14, 'and', 0), set: 'apartment', setProps: { mood: 'dark', clock: [3, 40] }, cam: [{ x: 300, z: 3.0, y: 260 }, { x: 300, z: 3.4, y: 260 }], in: 'zoom' },
-  { at: cue(14, 'nobody'), set: 'apartment', setProps: { mood: 'dark', clock: [3, 41] }, cam: [{ x: 960, z: 1.8, y: 700 }, { x: 960, z: 1.1, y: 620 }], ease: 'inOut', back: <Chair x={1240} c="#2f2a63" />,
+  { at: cue(14, 'nobody', 0), set: 'apartment', setProps: { mood: 'dark', clock: [3, 41] }, cam: [{ x: 960, z: 1.8, y: 700 }, { x: 960, z: 1.1, y: 620 }], ease: 'inOut', back: <Chair x={1240} c="#2f2a63" />,
     chars: [c('you', 760, 'sitSlump', 'lonely', { y: 892 })] },
   { at: cue(14, 'you', 0), set: 'void', setProps: { hue: 'violet' }, in: 'whip',
     over: <Counter from={0} to={2920} suffix=" h" label="EXTRA HOURS EVERY YEAR" t0={0.1} dur={1.8} size={220} color="#c3a2ff" /> },
@@ -189,7 +189,7 @@ export const SHOTS: ShotSpec[] = [
     chars: [c('you', 420, 'walk', 'hopeful', { move: [{ t: 0, x: 300 }, { t: 1.0, x: 640 }] })] },
   { at: cue(18, 'door'), set: 'hall', setProps: { open: 0.7, glow: 0.6 }, cam: [{ x: 800, z: 1.7, y: 640 }, { x: 900, z: 1.9, y: 600 }], shake: 0.3,
     chars: [c('you', 640, [{ t: 0, p: 'reach' }, { t: 0.8, p: 'stand' }], 'awe')] },
-  { at: cue(18, 'and'), set: 'hall', setProps: { open: 1, glow: 1 }, cam: [{ x: 960, z: 1.3, y: 620 }, { x: 960, z: 1.5, y: 620 }], in: 'zoom',
+  { at: cue(18, 'and', 0), set: 'hall', setProps: { open: 1, glow: 1 }, cam: [{ x: 960, z: 1.3, y: 620 }, { x: 960, z: 1.5, y: 620 }], in: 'zoom',
     chars: [c('you', 560, 'stand', 'awe'), c('mia', 1000, [{ t: 0, p: 'stand' }, { t: 0.8, p: 'wave' }], 'happy', { face: L, holdB: 'coffee2', holdF: undefined, talk: false })] },
   { at: cue(18, 'with'), set: 'void', setProps: { hue: 'warm' }, in: 'whip', over: <HandUp t0={0} item="cup" /> },
   { at: cue(18, 'a', 0), set: 'hall', setProps: { open: 1, glow: 1 }, cam: [{ x: 1000, z: 3.6, y: 590 }, { x: 1000, z: 3.2, y: 600 }], in: 'cut',
@@ -215,7 +215,7 @@ export const SHOTS: ShotSpec[] = [
     chars: [c('mia', 1060, 'idle', 'warm', { face: L, talk: false })] },
   { at: cue(20, 'sets'), set: 'void', setProps: { hue: 'warm' }, in: 'whip', over: <HandUp t0={0} item="alarm" time="5:00" /> },
   { at: cue(20, 'you', 4), set: 'roof', setProps: { sun: 1 }, cam: [{ x: 960, z: 1.6, y: 680 }, { x: 960, z: 1.3, y: 640 }], in: 'cut',
-    chars: [c('you', 850, 'hug', 'happy', { talk: false }), c('mia', 1060, 'hug', 'joy', { face: L, talk: false })] },
+    chars: [c('you', 880, 'handshake', 'happy', { talk: false }), c('mia', 1050, 'handshake', 'joy', { face: L, talk: false })] },
 
   // ===== 21 end =====
   { at: ps(21), set: 'roof', setProps: { sun: 1 }, cam: [{ x: 960, z: 1.3, y: 640 }, { x: 960, z: 0.95, y: 540 }], ease: 'inOut',

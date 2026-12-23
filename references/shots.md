@@ -21,3 +21,5 @@ Timeline (events with `at`), Split (two screens; put a `<Char>` inside with `use
 ## Rhythm that worked
 Open with big text (3 hits in 7 s), then a scene, an insert, a scene. Never two cards of the same kind in a row. A close-up face every
 15 to 20 s. After a big line, hold a shot 3 to 4 s with a slow push. The end repeats the opening question.
+
+Minimum lengths: a Chart shot needs 2.2 s or more (the bars draw over about 2 s); a gauge needs its whole sweep (the demo's takes 8 s); any shot under 0.5 s flashes. `checkcues.py` warns about the first two and the last.

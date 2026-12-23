@@ -50,6 +50,7 @@ export const POSES: Record<string, Pose> = {
   lean: P({ lean: -8, aF: 8, bF: 20, aB: -8, bB: 14, tF: 6, tB: -6 }),
   yawn: P({ lean: -4, nod: -8, aF: 150, bF: 90, aB: -6, bB: 10 }),
   hug: P({ aF: 70, bF: 60, aB: 60, bB: 70, lean: 4 }),
+  handshake: P({ aF: 84, bF: 6, aB: -4, bB: 8, lean: 3 }),             // one straight arm out at hand height; stand about 150 px apart facing each other
   bow: P({ lean: 22, nod: 10, aF: 8, bF: 10 }),
   handsUp: P({ aF: 120, bF: 40, aB: 116, bB: 44 }),
   stretch: P({ lean: -10, aF: 170, bF: 6, aB: 168, bB: 8, nod: -8 }),

@@ -41,23 +41,23 @@ Give 3 titles ("What If You ...?") and wait for a pick.
 ## 2. Script (gate)
 Write `script.md`: `### NN speaker | Title` and one fenced block per part (see `references/story.md`). Second person, plain words, a
 new idea every sentence or two, an escalation about every 20 s, the cost in the last third, a warm payoff. No em dashes. Numbers
-written as they are said (voice models read digits badly). Show it with `./py script2tts.py` (words, characters, minutes) and wait.
+written as they are said (voice models read digits badly). Show it with `./py script2tts.py` (words, characters, minutes; it only warns about voices that are not chosen yet) and wait.
 
 ## 3. Cast and look (gate)
 Read `references/style.md`. The cast is `engine/cast.ts` (`you`, `mia`, `boss`): hoodie colour, rim colour, extras (glasses, tie,
 mustache, bun, cap). Give each story its own colours. Check them: `cd remotion && node stills.mjs CastTest 1 out/cast 1`.
-Build the first 15 s, `node shots.mjs 0.5 out/shots` and a sheet (`python3 ../mksheets.py out/shots 12 480`), show it, ask "Is this the look?"
+Build the first 15 s, then from `remotion/`: `node shots.mjs 0.5 out/shots`, and from the VIDEO folder (not remotion/; the system python is not the skill's) `./py mksheets.py remotion/out/shots 12 480`. Sheets land in `remotion/out/sheets/`. Show them, ask "Is this the look?"
+Each pass goes in a NEW folder name (`out/shots2`, `out/shots3`): deleting old stills may be blocked by the sandbox.
 
 ## 4. Voice (gate)
 One narrator voice (warm storyteller) and one voice per speaking character. `./py script2tts.py` writes `voice/takes.json`: runs of
 parts by one speaker, up to 1000 characters, each with its `voice_id`.
 1. Pick voices with the list-voices tool, tell the user the names. Save them in project.json `"voices"`.
-2. For every take call the speech tool with `estimate_only: true` first (about 0.5 credit a character with `eleven_v4`; the demo's
+2. Call `creative_create_flow` FIRST and pass its `flow_id` to every estimate and every real call below; without it each estimate makes its own stray flow. For every take call the speech tool with `estimate_only: true` first (about 0.5 credit a character with `eleven_v4`; the demo's
    2,427 characters cost 1,215). Write the numbers in `notes/builder-log.md`, show the total, wait for the yes.
-3. Then each take once, `generations_count: 1`, all in one flow (pass the `flow_id` back). **Never repeat a call as a retry**: it is
+3. Then each take once, `generations_count: 1`, in that same flow (the same `flow_id`). **Never repeat a call as a retry**: it is
    charged again. Save the session ids in `voice/sessions.json` (`{"takes": {"T01": "<session id>"}}`).
-4. When they finish, ask the status tool once for the sessions, save its output to a file, then `./py fetchvoice.py <that file>`
-   downloads `voice/orig/T01.mp3 ...` (the links expire).
+4. When they finish, ask the status tool for the flow run. It returns its output INLINE (about 40 KB), not as a file: copy it exactly into `voice/status.json` with the Write tool, then `./py fetchvoice.py voice/status.json` downloads `voice/orig/T01.mp3 ...` (the links expire). If it says some takes are not ready, they are still generating: wait a minute, ask the status tool again, write the file again, run it again. Never generate again.
 5. `./py voice.py` joins the takes in order, finds every word, writes `remotion/src/timeline.json` (with each part's speaker).
    Read what it prints. Then `./py beats.py` opens room between parts (`"gap_all"`, `"beats": {"11": 2.4}` in project.json: seconds of
    silence after that part) so cards and big moments can breathe. Run it once per voice.py run.
@@ -68,7 +68,7 @@ Before the voice exists `./py est-timeline.py` writes an estimate so shots can b
 `remotion/src/film/Video.tsx` is a list of `ShotSpec`. Read `references/shots.md`, `references/sets.md` and `references/lessons.md`.
 The worked example is the demo's `Video.tsx`: learn from it, then make this story's own scenes. Do not ship the demo's scenes.
 - A shot lasts until the next one starts. `at` is a spoken word: `cue(part, 'word', which)` or `ps(part)`.
-- `./py checkcues.py` before every render. `node shots.mjs 0.5 out/shots` makes one still per shot (and `out/shots.json`).
+- `./py checkcues.py` before every render (errors stop you; warnings are shots under 0.5 s, a Chart under 2.2 s, and cue words said twice with no number, which silently use the first). `node shots.mjs 0.5 out/shots` makes one still per shot (and `out/shots.json`); a mistake in `Video.tsx` is printed as file, line and the bad line, or as a plain message.
   Open the weak ones at full size (`node stills.mjs Video 1 out/full t1 t2`). Fix, run the whole pass a second time.
 - Every shot: a new thing on screen, and a second action if it is over 2 s. Close-ups need a rim-lit face; keep 5 types of insert in
   any 3 minutes: card, top-down, hand close-up, big text hit, burst.
@@ -85,7 +85,8 @@ cd .. && bash finish.sh                                                         
 ```
 `CONC=2` when the Mac is busy. A stopped render goes on where it stopped: run the same command. To redo a few seconds: delete the
 segment files (`out/seg-1x/s<from>-<to>.*`) and run it again, or `RANGES=4950-5399 node render.mjs 1`. Never the installed Chrome.
-Take stills from the final file and read them. The user watches and uploads; never sign in or upload for them.
+`finish.sh` prints FLASH lines (full-frame, real failures: re-render that segment) and `local change` lines (a number counting or a card event, only a small part of the picture: look once, not a failure).
+Take stills from the final file and read them. Then fill `upload.md` and show it: a title (one of the 3 picked), a description (2 to 3 lines, then the chapters, one `0:00 Name` per act, from `out/shots.json` and the script), tags (10 to 15 plain words), plain links with NO UTM tracking. A last line `Note: this video was made with AI.` is Rahat's own rule: suggest it, and drop it if the user does not want it. The user watches and uploads; never sign in or upload for them.
 
 ## Files
 | File | Does |
