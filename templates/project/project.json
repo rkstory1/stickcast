@@ -1,0 +1,16 @@
+{
+ "slug": "new-video",
+ "title": "What if you ...?",
+ "handle": "@yourchannel",
+ "captions": false,
+ "target_seconds": 200,
+ "wpm": 150,
+ "tail": 2.2,
+ "gap": 0.32,
+ "voices": {
+  "narrator": { "voice_id": "", "name": "", "model": "eleven_v4" }
+ },
+ "music": "",
+ "beds": [],
+ "sfx": []
+}

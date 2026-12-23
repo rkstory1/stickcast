@@ -1,0 +1,17 @@
+{
+ "slug": "what-if-never-sleep",
+ "title": "What if you never needed sleep?",
+ "handle": "@yourchannel",
+ "captions": false,
+ "target_seconds": 210,
+ "wpm": 150,
+ "tail": 2.2,
+ "gap": 0.32,
+ "voices": {
+  "narrator": { "voice_id": "eQ3CIG9xw3bKocVQVkg2", "name": "Adrian", "model": "eleven_v4" },
+  "boss": { "voice_id": "HL5gV63zyFQqj0CXhajI", "name": "Jacob L.", "model": "eleven_v4" },
+  "mia": { "voice_id": "WQfV3AbwBvtoJeK7QJz3", "name": "Rae", "model": "eleven_v4" }
+ },
+ "music": "",
+ "beds": [], "sfx": []
+}
